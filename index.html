@@ -4,364 +4,311 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Line · proposal for Pasha</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<title>line. · the gum care pen</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0b0807;--esp:#1a120d;--copper:#d58a5a;--cream:#f2e8dc;--mute:#a8988a;--line:#ffffff1f;--sage:#9fae8f;--navy:#6f7fa8;--mint:#a9d3c4}
+:root{--ink:#0b0807;--esp:#1a120d;--copper:#d58a5a;--cream:#f2e8dc;--body:#d9ccbe;--mute:#9d8f82;--rule:#ffffff1a;--sage:#9fae8f;--navy:#8a98c0;--mint:#a9d3c4}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden;font-family:'Inter Tight',Inter,Arial,sans-serif;color:var(--cream)}
+html,body{height:100%;background:#000;overflow:hidden;font-family:'Inter Tight',Arial,sans-serif;color:var(--cream)}
 #viewport{position:fixed;inset:0 0 56px 0;display:flex;align-items:center;justify-content:center}
 #stage{position:relative;width:1280px;height:720px;transform-origin:center center;flex:none}
-.slide{position:absolute;inset:0;overflow:hidden;background:var(--ink);opacity:0;visibility:hidden;transition:opacity .5s}
+.slide{position:absolute;inset:0;overflow:hidden;background:var(--ink);opacity:0;visibility:hidden;transition:opacity .6s}
 .slide.on{opacity:1;visibility:visible}
 aside.notes{display:none}
 #bar{position:fixed;left:0;right:0;bottom:0;height:56px;display:flex;align-items:center;justify-content:center;gap:10px;background:#000;color:#bbb;font:14px 'Inter Tight',Arial}
 #bar button{background:#161210;color:#eee;border:1px solid #3a2f28;border-radius:99px;padding:8px 16px;font:inherit;cursor:pointer}
 #bar button:hover{border-color:var(--copper)}
 #count{min-width:70px;text-align:center;letter-spacing:.1em}
-.bg{position:absolute;inset:0;background-size:cover;background-position:center}
-.kick{font:600 12px 'Inter Tight';letter-spacing:.24em;text-transform:uppercase;color:var(--copper)}
-.mono{font:500 11px 'Inter Tight';letter-spacing:.2em;text-transform:uppercase;color:#cbbcae}
-.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #ffffff33;border-radius:99px;padding:8px 14px;font:500 13px 'Inter Tight';color:var(--cream);backdrop-filter:blur(8px);background:#ffffff10}
-.dot{width:7px;height:7px;border-radius:50%;background:var(--copper)}
-.ai{position:absolute;right:18px;bottom:16px}
-.big{font:800 112px/.86 'Inter Tight';letter-spacing:-.055em}
-.mid{font:800 64px/.92 'Inter Tight';letter-spacing:-.05em}
-.big i,.mid i,.huge i{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--copper)}
-.huge{font:800 150px/.82 'Inter Tight';letter-spacing:-.06em}
-.lead{font:400 19px/1.5 'Inter Tight';color:#e2d5c7;max-width:520px}
-.small{font:400 13px/1.5 'Inter Tight';color:var(--mute)}
-.pn{position:absolute;right:56px;bottom:30px}
-.chips{display:flex;gap:10px;flex-wrap:wrap}
-.num b{display:block;font:700 46px 'Inter Tight';letter-spacing:-.04em}
-.num span{font:500 11px 'Inter Tight';letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
-.cu{color:var(--copper)}
-.photoR{position:absolute;right:0;top:0;bottom:0;width:58%;overflow:hidden}
-.photoR::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,rgba(11,8,7,0) 30%)}
-.txtL{position:absolute;left:64px;top:56px;width:560px}
-.photoR~.txtL .lead{max-width:470px}
-.cover .photoR{width:46%}
-.cover .photoR::after{background:linear-gradient(90deg,#0b0807 0%,rgba(11,8,7,.85) 12%,rgba(11,8,7,0) 42%)}
+/* type */
+.s{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em}
+.s i,.h i{font-style:italic;color:var(--copper)}
+.h{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.015em;font-size:76px;line-height:.98;color:var(--cream)}
+.k{font:500 12px 'Inter Tight';letter-spacing:.3em;text-transform:uppercase;color:var(--copper)}
+.p{font:400 19px/1.5 'Inter Tight';color:var(--body)}
+.fig{font-family:'Instrument Serif',Georgia,serif;font-size:64px;line-height:1;letter-spacing:-.01em;color:var(--cream)}
+.fig.cu{color:var(--copper)}
+.cap{margin-top:10px;font:400 15px/1.45 'Inter Tight';color:var(--body)}
+.foot{font:400 13px/1.5 'Inter Tight';color:var(--mute)}
+.ai{position:absolute;right:22px;bottom:18px;font:500 10.5px 'Inter Tight';letter-spacing:.16em;text-transform:uppercase;color:#ffffffa0;z-index:3}
+.pn{position:absolute;left:72px;bottom:28px;font:500 11px 'Inter Tight';letter-spacing:.2em;color:#ffffff55}
+.word{font-family:'Instrument Serif',Georgia,serif;font-size:56px;line-height:1;color:var(--cream)}
+.word i{color:var(--copper);font-style:normal}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.L{position:absolute;left:72px}
+.rule{border-top:1px solid var(--rule)}
+.cols{display:grid;gap:36px}
+.q{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-size:42px;line-height:1.05;color:var(--copper)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:14px 0;border-top:1px solid var(--rule);font:400 16px/1.4 'Inter Tight';color:var(--body)}
+.row b{font-weight:500;color:var(--cream)}
 table{border-collapse:collapse;width:100%}
-th{font:600 11px 'Inter Tight';letter-spacing:.18em;text-transform:uppercase;color:var(--mute);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
-td{padding:16px 14px;border-bottom:1px solid var(--line);font:400 17px 'Inter Tight';color:#e8dccf}
-td.n{font:700 30px 'Inter Tight';letter-spacing:-.03em;color:var(--cream)}
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
-.slide.on .a1{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
-.slide.on .a2{animation:up .9s .15s cubic-bezier(.2,.7,.2,1) both}
-.slide.on .a3{animation:up .9s .3s cubic-bezier(.2,.7,.2,1) both}
-.slide.on .a4{animation:up .9s .45s cubic-bezier(.2,.7,.2,1) both}
-.slide.on .a5{animation:up .9s .6s cubic-bezier(.2,.7,.2,1) both}
-.slide.on .zoom{animation:zoom 7s ease-out both}
-.bento{position:absolute;inset:22px;display:grid;grid-template-columns:1.25fr .8fr .8fr;grid-template-rows:1fr 1fr;gap:14px}
-.tile{position:relative;border-radius:22px;overflow:hidden;background:var(--esp)}
-.tile.t{grid-row:1/3;padding:44px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(120% 90% at 0% 0%,#3a2418 0%,#140d09 60%)}
-.cap{position:absolute;left:16px;bottom:14px}
-.card{border:1px solid var(--line);border-radius:20px;padding:26px;background:#ffffff06}
-.card b{display:block;font:700 40px 'Inter Tight';letter-spacing:-.04em;margin-bottom:8px}
-.card span{font:400 15px/1.45 'Inter Tight';color:#cdbfb1}
-.q{font-family:'Instrument Serif',Georgia,serif;font-weight:400;letter-spacing:-.02em}
-.q i{font-style:italic;color:var(--copper)}
-.ask{border-left:2px solid var(--copper);padding-left:14px;font:500 15px/1.45 'Inter Tight';color:#e8dccf}
-.ask span{display:block;font:600 11px 'Inter Tight';letter-spacing:.2em;text-transform:uppercase;color:var(--copper);margin-bottom:4px}
-.pts{list-style:none;display:grid;gap:12px}
-.pts li{font:400 18px/1.45 'Inter Tight';color:#e2d5c7;padding-left:22px;position:relative}
-.pts li::before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--copper)}
-.step{position:relative;border-radius:20px;overflow:hidden;background:var(--esp);border:1px solid var(--line)}
-.step .im{position:absolute;left:0;right:0;top:0;height:300px;background-size:cover;background-position:center}
-.step .tx{position:absolute;left:20px;right:20px;bottom:20px}
-.step .n{font:800 44px/1 'Inter Tight';letter-spacing:-.04em;color:var(--copper)}
-.step .h{display:block;font:700 21px/1.2 'Inter Tight';margin:8px 0 6px;color:var(--cream)}
-.step .d{font:400 14px/1.45 'Inter Tight';color:#cdbfb1}
-.tight td{padding:11px 14px;font-size:16px}
+th{font:500 11px 'Inter Tight';letter-spacing:.2em;text-transform:uppercase;color:var(--mute);text-align:left;padding:12px 14px;border-bottom:1px solid var(--rule)}
+td{padding:14px;border-bottom:1px solid var(--rule);font:400 17px 'Inter Tight';color:var(--body)}
+td.s{font-size:28px;color:var(--cream)}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes zoom{from{transform:scale(1.06)}to{transform:scale(1)}}
+.slide.on .a1{animation:up 1s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a2{animation:up 1s .15s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a3{animation:up 1s .3s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .a4{animation:up 1s .45s cubic-bezier(.2,.7,.2,1) both}
+.slide.on .zoom{animation:zoom 8s ease-out both}
 </style>
 </head>
 <body>
 <div id="viewport"><div id="stage">
 
-<!-- 1 COVER (Cover A, the hook) -->
-<section class="slide cover" style="background:radial-gradient(90% 110% at 20% 80%,#1d130d 0%,#0b0807 60%)">
-  <div class="photoR"><div class="bg zoom" style="background-image:url(img/hero.jpg);background-position:82% center;transform-origin:70% 40%"></div></div>
-  <div class="a1" style="position:absolute;left:64px;top:44px;display:flex;gap:18px;align-items:center"><span class="mono">Proposal for Pasha · December 2026</span><span class="pill"><span class="dot"></span>Made by a practising dentist</span></div>
-  <p class="q a2" style="position:absolute;left:60px;top:118px;width:600px;font-size:66px;line-height:1.02">“I stopped fighting the pump and started clicking this <i>along my gum line.</i>”</p>
-  <div class="ask a3" style="position:absolute;left:64px;bottom:96px;width:540px"><span>Decision asked</span>Line as a second hero next to Hush: a gum-care click pen, one pen a month. First step: ask the lab to make one pen-month for €5.67 or less.</div>
-  <div class="a4" style="position:absolute;left:64px;width:540px;bottom:34px;display:flex;justify-content:space-between;align-items:center"><span class="mono">Line · the gum care pen</span><span class="pill" style="padding:5px 10px;font-size:11px">Concept · AI images</span></div>
-  <aside class="notes">Prepared by Jairo. Hook = the test-ad line, said by the brand, never by a fake customer. "Line" alone is hard to trademark: EUIPO check before any spend.</aside>
+<!-- 1 COVER (A, full-bleed hero) -->
+<section class="slide">
+  <img class="ph zoom" src="img/hero.jpg" style="object-position:75% center;transform-origin:75% 40%">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,8,7,.92) 0%,rgba(11,8,7,.75) 30%,rgba(11,8,7,0) 58%)"></div>
+  <h1 class="h a1 L" style="top:140px;width:760px;font-size:82px">One click.<br><i>Along the gum line.</i></h1>
+  <p class="p a2 L" style="top:360px;font-size:24px;color:var(--cream)">The gum care pen, made by a practising dentist.</p>
+  <p class="word a3 L" style="bottom:52px">line<i>.</i></p>
+  <aside class="notes">Prepared by Jairo for Pasha. The decision asked goes in the email. "Line" alone is hard to trademark: EUIPO check before any spend.</aside>
 </section>
 
 <!-- 2 SUMMARY -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">In one page</span>
-    <h2 class="mid a2" style="margin-top:18px">Europe pays €30 a month for gum care.<br><i>No German dentist sells a pen.</i></h2>
+  <p class="k a1 L" style="top:64px">In one page</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Europe pays €30 a month for gum care.<br><i>No German dentist sells a pen.</i></h2>
+  <div class="a3 L cols" style="top:300px;grid-template-columns:repeat(3,300px)">
+    <div><p class="fig">$310–562k</p><p class="cap">a month for the leading gum pen sold across the EU</p></div>
+    <div><p class="fig">22 of 70</p><p class="cap">reviews of a German gum serum say the pump breaks</p></div>
+    <div><p class="fig cu">€5.67</p><p class="cap">what the lab can charge to make one pen&#8209;month</p></div>
   </div>
-  <div class="a3" style="position:absolute;left:64px;top:262px;display:flex;gap:56px">
-    <div class="num"><b>$310–562k</b><span>a month for the EU gum-pen leader</span></div>
-    <div class="num"><b>22 of 70</b><span>reviews of a German gum serum: the pump breaks</span></div>
-    <div class="num"><b class="cu">€5.67</b><span>what the lab can charge per pen-month</span></div>
+  <div class="a4 L" style="top:470px;width:1130px">
+    <div class="row"><b>The product</b><span>A click pen with a soft brush tip. One click, one bead of thick gel, painted along the gum line. One pen a month.</span></div>
+    <div class="row"><b>Three pens</b><span>Calm for tender gums. Night, left on overnight. Fresh, after meals.</span></div>
+    <div class="row"><b>The money</b><span>The 4-month box and reorders pay. The 1-month pen alone loses money on a new customer.</span></div>
   </div>
-  <ul class="pts a4" style="position:absolute;left:64px;right:64px;top:390px">
-    <li>Gum-care gels sell, but they come in pumps that break and doses you guess.</li>
-    <li>Line: a slim click pen with a soft brush tip. One click, one bead of thick gel, painted along the gum line. One pen a month.</li>
-    <li>Three pens, one job each: Calm for tender gums, Night left on overnight, Fresh after meals.</li>
-    <li>It pays on the 4-month pack (+€22.04 per new customer) and on every reorder. The 1-month pack loses money.</li>
-    <li>The ask: approve Line as a second hero and let us ask the lab for a quote.</li>
-  </ul>
-  <div class="pn mono">02</div>
+  <span class="pn">02</span>
 </section>
 
 <!-- 3 MARKET PROOF -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">Proof of demand</span>
-    <h2 class="mid a2" style="margin-top:18px">Gum care already sells online.<br><i>Germany has no dentist brand for it.</i></h2>
+  <p class="k a1 L" style="top:64px">Proof of demand</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Gum care already sells online.<br><i>Germany has no dentist brand for it.</i></h2>
+  <div class="a3 L cols" style="top:350px;grid-template-columns:repeat(4,240px);gap:40px">
+    <div><p class="fig">$310–562k</p><p class="cap">a month for Cureend, a gum gel and gum pen sold across the EU. Traffic +789% in 90 days.</p></div>
+    <div><p class="fig">$380–510k</p><p class="cap">a month for MySweetSmile's gum serum, €29.99 for 30 days, shipped to Germany.</p></div>
+    <div><p class="fig cu">€29.37</p><p class="cap">the middle price Germans pay for a month of gum care (€15–60, 7 products).</p></div>
+    <div><p class="fig">0</p><p class="cap">German dentist brands advertising a gum gel or gum pen.</p></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:300px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
-    <div class="card a2"><b>$310–562k</b><span>a month for Cureend, a gum gel and gum pen sold across the EU. Traffic +789% in 90 days.</span></div>
-    <div class="card a3"><b>$380–510k</b><span>a month for MySweetSmile's gum serum, €29.99 for a 30-day bottle, shipped to Germany.</span></div>
-    <div class="card a4"><b class="cu">€29.37</b><span>the middle price Germans pay for a month of gum care (range €15–60, 7 products).</span></div>
-    <div class="card a5"><b>0</b><span>German dentist brands advertising a gum gel or gum pen. The German ads that run make claims the law doesn't allow.</span></div>
-  </div>
-  <p class="small a5" style="position:absolute;left:64px;bottom:34px;max-width:1100px">Ad-intelligence estimates read 4 and 8 Dec 2026; revenue bands are for ranking only. Prices read on the brands' own shops, 8 Dec.</p>
-  <div class="pn mono">03</div>
-  <aside class="notes">Brandsearch 8 Dec: cureend.com $310–562k/month, +789%, 108 ads; reaches DE lightly (55k of ≈5M EU reach). MySweetSmile $380–510k (4 Dec). DE comps: Cureend €29.37 sub / €41.95, MySweetSmile €29.99, Birkmayer €34.90 (~€29 NV usage), berg-fit €59.99 (NV months), MINT ≈€17.95 (NV), Gengigel €15.19. DE ads use "Zahnfleischheilung", "regenerates gums".</aside>
+  <p class="foot a4 L" style="bottom:56px;width:1100px">Ad-intelligence estimates read 4 and 8 Dec 2026, for ranking only. Prices read on the brands' own shops, 8 Dec. The German gum-care ads that do run make claims the law doesn't allow.</p>
+  <span class="pn">03</span>
+  <aside class="notes">Brandsearch 8 Dec: cureend.com $310–562k/month, +789%, 108 ads; light in DE (55k of ≈5M EU reach). MySweetSmile $380–510k (4 Dec). DE comps: Cureend €29.37 sub / €41.95, MySweetSmile €29.99, Birkmayer €34.90, berg-fit €59.99, MINT ≈€17.95, Gengigel €15.19 (usage NV for 4).</aside>
 </section>
 
 <!-- 4 PROBLEM -->
 <section class="slide">
-  <div class="txtL" style="width:600px">
-    <span class="kick a1">The problem</span>
-    <h2 class="big a2" style="margin-top:20px;font-size:84px">The gel isn't<br>the problem.<br><i>The pump is.</i></h2>
-    <p class="lead a3" style="margin-top:26px;max-width:500px">Gum gels come in pump bottles that clog, and you guess how much to use. And runny gel slides off before it can do its job on the gum line.</p>
-    <p class="ask a4" style="margin-top:26px;max-width:500px"><span>What Line says</span>Cares for, soothes and moisturises the gum line.</p>
-  </div>
-  <svg class="a3" width="470" height="300" viewBox="0 0 470 300" style="position:absolute;right:80px;top:220px">
-    <path d="M10 70 Q60 40 105 70 Q150 40 195 70 Q240 40 285 70 Q330 40 375 70 Q420 40 460 70" fill="none" stroke="#c98a86" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/>
-    <path d="M10 70 Q60 40 105 70 Q150 40 195 70 Q240 40 285 70 Q330 40 375 70 Q420 40 460 70" fill="none" stroke="#d58a5a" stroke-width="3.5" stroke-linecap="round"/>
-    <g fill="#f2e8dc" fill-opacity=".14" stroke="#f2e8dc" stroke-opacity=".45" stroke-width="1.2">
-      <path d="M18 80 Q58 58 98 80 L92 210 Q58 228 26 210 Z"/><path d="M112 80 Q150 58 188 80 L182 225 Q150 243 118 225 Z"/><path d="M202 80 Q240 58 278 80 L272 230 Q240 248 208 230 Z"/><path d="M292 80 Q330 58 368 80 L362 225 Q330 243 298 225 Z"/><path d="M382 80 Q420 58 455 80 L448 210 Q418 228 388 210 Z"/>
-    </g>
-    <text x="235" y="22" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="24" fill="#d58a5a">the gum line</text>
-    <text x="235" y="290" text-anchor="middle" font-family="Inter Tight" font-size="11" letter-spacing="2.4" fill="#a8988a">WHERE THE GEL GOES · SCHEMATIC</text>
-  </svg>
-  <div class="pn mono">04</div>
-  <aside class="notes">EU cosmetic: care wording only ("pflegt, beruhigt, spendet Feuchtigkeit"), lawyer to confirm. Never "stops bleeding", "repairs", "regrows".</aside>
+  <img class="ph" src="img/shot2.jpg" style="left:auto;right:0;width:46%;object-position:center 40%">
+  <div style="position:absolute;left:54%;top:0;width:140px;height:100%;background:linear-gradient(90deg,var(--ink),rgba(11,8,7,0))"></div>
+  <p class="k a1 L" style="top:64px">The problem</p>
+  <h2 class="h a2 L" style="top:110px;width:620px;font-size:88px">The gel isn't<br>the problem.<br><i>The pump is.</i></h2>
+  <p class="p a3 L" style="top:420px;width:540px">Gum gels come in pump bottles that clog, and you guess how much to use. Runny gel slides off before it can do its job on the gum line.</p>
+  <p class="a4 L" style="top:560px;width:540px;font:400 15px/1.5 'Inter Tight';color:var(--mute)">What Line says on the pack: <span style="color:var(--cream)">cares for, soothes and moisturises the gum line.</span></p>
+  <span class="ai">Concept · AI images</span>
+  <span class="pn">04</span>
+  <aside class="notes">EU cosmetic: care wording only (lawyer to confirm). Never "stops bleeding", "repairs", "regrows". The pump image is unbranded: the old way, not a competitor.</aside>
 </section>
 
 <!-- 5 FILM -->
 <section class="slide" style="background:#060403">
-  <div class="txtL" style="width:520px;top:120px">
-    <span class="kick a1">The concept film · 26 s · silent</span>
-    <h2 class="mid a2" style="margin-top:18px">How it looks<br><i>in the feed.</i></h2>
-    <p class="lead a3" style="margin-top:20px">The switch line, the click, the old pump, the dentist, painting the gum line, the three pens, the 4-month box, the refill by post.</p>
-    <p class="small a4" style="margin-top:16px">Built from concept images. Final ads use the real product and Pasha on camera.</p>
-  </div>
-  <div class="a2" style="position:absolute;right:120px;top:36px;bottom:36px;width:363px;border-radius:24px;overflow:hidden;box-shadow:0 30px 80px #000;border:1px solid #ffffff1a;background:linear-gradient(160deg,#2a1d16,#0b0807)"><video src="img/line_concept_v2_mobile.mp4" poster="img/line_concept_v2_poster.jpg" muted loop playsinline preload="auto" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
-  <div class="pn mono">05</div>
+  <p class="k a1 L" style="top:150px">The concept film · 26 s · silent</p>
+  <h2 class="h a2 L" style="top:190px;width:560px">How it looks<br><i>in the feed.</i></h2>
+  <p class="p a3 L" style="top:380px;width:470px">The switch line, the click, the old pump, the dentist, painting the gum line, the three pens, the 4-month box, the refill by post.</p>
+  <p class="foot a4 L" style="top:500px;width:470px">Built from concept images. Final ads use the real product and Pasha on camera.</p>
+  <div class="a2" style="position:absolute;right:120px;top:36px;bottom:36px;width:363px;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px #000;border:1px solid #ffffff1a;background:#140d09"><video src="img/line_concept_v2_mobile.mp4" poster="img/line_concept_v2_poster.jpg" muted loop playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;display:block"></video></div>
+  <span class="pn">05</span>
 </section>
 
-<!-- 5 WHAT BUYERS SAY -->
+<!-- 6 WHAT BUYERS SAY -->
 <section class="slide">
-  <div class="txtL" style="width:1150px;top:44px">
-    <span class="kick a1">What buyers say · 90 reviews read</span>
-    <h2 class="mid a2" style="margin-top:14px;font-size:56px">Two complaints. <i>Line answers both.</i></h2>
+  <p class="k a1 L" style="top:64px">What buyers say · 90 reviews read</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Two complaints. <i>Line answers both.</i></h2>
+  <div class="a3 L cols" style="top:300px;grid-template-columns:repeat(3,340px);gap:40px">
+    <div class="rule" style="padding-top:22px"><p class="foot" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px">22 of 70 · German gum serum</p><p class="q" style="margin-top:14px">“The pump breaks.”</p><p class="cap" style="margin-top:16px">It clogs, leaks or stops working; gel dries in the nozzle in 5 more. Line has no pump: a click pen with a cap.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="foot" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px">3 of 20 · EU gum pen</p><p class="q" style="margin-top:14px">“Too runny, it couldn't stay on the gum.”</p><p class="cap" style="margin-top:16px">One click is one bead, and the gel is thick enough to stay where you put it.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="foot" style="letter-spacing:.14em;text-transform:uppercase;font-size:11px">13 of 20 · EU gum pen</p><p class="q" style="margin-top:14px;color:var(--cream)">“I don't trust them.”</p><p class="cap" style="margin-top:16px">8 hidden subscriptions, 5 missing orders. Line: a real dentist's name and a subscription that's opt-in and cancels in one click.</p></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:196px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
-    <div class="card a2" style="border-color:#d58a5a66;background:#d58a5a0d"><span class="mono">22 of 70 · German gum serum</span><b class="cu" style="margin-top:12px;font-size:30px">"The pump breaks"</b><span>It clogs, leaks or stops working. Gel dries in the nozzle in 5 more. Line has no pump: a click pen with a cap.</span></div>
-    <div class="card a3" style="border-color:#d58a5a66;background:#d58a5a0d"><span class="mono">3 of 20 · EU gum pen</span><b class="cu" style="margin-top:12px;font-size:30px">"Too runny, no clear dose"</b><span>“Too runny, it couldn't stay on the gum.” Line: one click is one bead, and the gel is thick enough to stay put.</span></div>
-    <div class="card a4"><span class="mono">13 of 20 · EU gum pen</span><b style="margin-top:12px;font-size:30px">"I don't trust them"</b><span>8 hidden subscriptions, 5 missing orders. Line: a real dentist's name, and a subscription that is opt-in and cancels in one click.</span></div>
-  </div>
-  <p class="lead a5" style="position:absolute;left:64px;top:480px;max-width:1100px;font-size:16px">Counted only if seen more than once. 70 reviews of the German serum at dm; the 20 newest of 25 low-star reviews of the EU gum pen on Trustpilot (3.5 stars from 89).</p>
-  <div class="pn mono">06</div>
-  <aside class="notes">Blessand Intensivserum Nr. 7, dm.de, read 4 Dec. Cureend Trustpilot read 8 Dec: hidden subscription 8, missing orders 5, no effect 3, runny/dose 3, false claims 2. Quote: 3★, 3 Oct 2026.</aside>
+  <p class="foot a4 L" style="bottom:56px;width:1100px">Counted only if seen more than once: 70 reviews of the German serum at dm; the 20 newest of 25 low-star reviews of the EU gum pen on Trustpilot (3.5 stars from 89).</p>
+  <span class="pn">06</span>
+  <aside class="notes">Blessand Intensivserum Nr. 7 (dm.de, 4 Dec). Cureend Trustpilot (8 Dec). Quote: 3★, 3 Oct 2026. Third headline is our summary of 13 trust complaints, not a quote.</aside>
 </section>
 
-<!-- 6 THE PRODUCT -->
+<!-- 7 THE PRODUCT -->
 <section class="slide">
-  <div class="photoR"><div class="bg zoom" style="background-image:url(img/pack.jpg);background-position:70% center;transform-origin:60% 50%"></div><span class="pill ai" style="padding:5px 10px;font-size:11px">Concept · AI images</span></div>
-  <div class="txtL">
-    <span class="kick a1">The product · borrowed from concealer pens</span>
-    <h2 class="huge a2" style="margin:18px 0">line<i>.</i></h2>
-    <p class="lead a3">A slim matte click pen with a soft brush tip. One click pushes out one bead of thick, clear gel, which you paint along the gum line after brushing. Hyaluronic acid, panthenol, aloe and xylitol.</p>
-    <div class="chips a3" style="margin-top:24px"><span class="pill">One click, one dose</span><span class="pill">Stays on the gum</span><span class="pill">No pump</span></div>
+  <img class="ph" src="img/pack.jpg" style="left:340px;width:940px;object-position:70% center">
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0%,var(--ink) 27%,rgba(11,8,7,0) 48%)"></div>
+  <p class="k a1 L" style="top:64px">The product · borrowed from concealer pens</p>
+  <p class="s a2 L" style="top:100px;font-size:190px;line-height:.85">line<i style="font-style:normal">.</i></p>
+  <p class="p a3 L" style="top:300px;width:430px">A slim matte click pen with a soft brush tip. One click pushes out one bead of thick, clear gel, painted along the gum line after brushing. Hyaluronic acid, panthenol, aloe and xylitol.</p>
+  <div class="a4 L cols" style="top:500px;grid-template-columns:repeat(3,150px);gap:30px">
+    <div><p class="fig" style="font-size:48px">€32.90</p><p class="cap">a month</p></div>
+    <div><p class="fig" style="font-size:48px">1 pen</p><p class="cap">lasts a month</p></div>
+    <div><p class="fig cu" style="font-size:48px">First</p><p class="cap">German dentist-made gum pen</p></div>
   </div>
-  <div class="a4" style="position:absolute;left:64px;bottom:48px;display:flex;gap:44px">
-    <div class="num"><b>€32.90</b><span>a month</span></div>
-    <div class="num"><b>1 pen</b><span>lasts a month</span></div>
-    <div class="num"><b class="cu">First</b><span>German dentist-made<br>gum pen</span></div>
-  </div>
-  <aside class="notes">"First" = first German dentist-made gum-care pen. Not first in the world: Cureend sells a gum pen in the EU (English, from Spain). Aloe: inner-leaf, free of hydroxyanthracene derivatives, with a certificate (Pasha's idea). Non-nano HAP or none (nano HAP likely toothpaste/mouthwash only in the EU, CosIng to check).</aside>
+  <span class="ai">Concept · AI images</span>
+  <span class="pn">07</span>
+  <aside class="notes">"First" = first German dentist-made gum-care pen; Cureend sells one in the EU (English, from Spain). Aloe inner-leaf with certificate. Non-nano HAP or none (CosIng to check).</aside>
 </section>
 
-<!-- 7 HOW TO USE -->
+<!-- 8 HOW TO USE -->
 <section class="slide">
-  <div class="txtL" style="width:1150px;top:44px">
-    <span class="kick a1">How to use it</span>
-    <h2 class="mid a2" style="margin-top:14px;font-size:56px">Four steps. <i>Twenty seconds.</i></h2>
+  <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr)">
+    <div style="position:relative;overflow:hidden"><img class="ph" src="img/shot1.jpg" style="object-position:center 60%"></div>
+    <div style="position:relative;overflow:hidden"><img class="ph" src="img/shot5.jpg" style="object-position:62% 30%"></div>
+    <div style="position:relative;overflow:hidden"><img class="ph" src="img/shot3.jpg" style="object-position:center 28%"></div>
+    <div style="position:relative;overflow:hidden"><img class="ph" src="img/shot9.jpg" style="object-position:center 60%"></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:176px;bottom:70px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-    <div class="step a2"><div class="im" style="background-image:url(img/shot1.jpg);background-position:center 62%"></div><div class="tx"><span class="n">1</span><b class="h">Brush, then click</b><span class="d">After brushing, take the cap off and click once. One bead of gel appears on the tip.</span></div></div>
-    <div class="step a3"><div class="im" style="background-image:url(img/shot5.jpg);background-size:150%;background-position:72% 30%"></div><div class="tx"><span class="n">2</span><b class="h">Paint the gum line</b><span class="d">Lift your lip with a fingertip and paint the gel along the edge of the gum.</span></div></div>
-    <div class="step a4"><div class="im" style="background-image:url(img/shot3.jpg);background-position:center 26%"></div><div class="tx"><span class="n">3</span><b class="h">Let it stay</b><span class="d">The gel is thick, so it stays where you put it. No drip.</span></div></div>
-    <div class="step a5"><div class="im" style="background-image:url(img/shot9.jpg);background-position:center 72%"></div><div class="tx"><span class="n">4</span><b class="h">Cap on</b><span class="d">One pen lasts a month. Night goes on before bed and stays on overnight.</span></div></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,8,7,.75) 0%,rgba(11,8,7,0) 22%,rgba(11,8,7,0) 48%,rgba(11,8,7,.96) 76%)"></div>
+  <div class="a2" style="position:absolute;left:0;right:0;bottom:56px;display:grid;grid-template-columns:repeat(4,1fr)">
+    <div style="padding:0 28px 0 40px"><p class="s" style="font-size:52px;color:var(--copper)">1</p><p class="s" style="font-size:30px;margin-top:4px">Brush, then click</p><p class="cap">Cap off, one click. One bead of gel appears on the tip.</p></div>
+    <div style="padding:0 28px"><p class="s" style="font-size:52px;color:var(--copper)">2</p><p class="s" style="font-size:30px;margin-top:4px">Paint the gum line</p><p class="cap">Lift your lip with a fingertip and paint along the edge of the gum.</p></div>
+    <div style="padding:0 28px"><p class="s" style="font-size:52px;color:var(--copper)">3</p><p class="s" style="font-size:30px;margin-top:4px">Let it stay</p><p class="cap">The gel is thick, so it stays where you put it. No drip.</p></div>
+    <div style="padding:0 40px 0 28px"><p class="s" style="font-size:52px;color:var(--copper)">4</p><p class="s" style="font-size:30px;margin-top:4px">Cap on</p><p class="cap">Once a day. Night goes on before bed and stays overnight.</p></div>
   </div>
-  <p class="small a5" style="position:absolute;left:64px;bottom:30px">Once a day after brushing. Fresh can also go on after meals.</p>
-  <div class="pn mono">08</div>
-  <aside class="notes">Pasha to confirm: how many clicks per use, whether to avoid eating or drinking afterwards, and the daily frequency per variant. Dose per click is a lab question.</aside>
+  <span class="ai">Concept · AI images</span>
+  <aside class="notes">Pasha to confirm: clicks per use, eating/drinking afterwards, daily frequency per variant. Dose per click is a lab question.</aside>
 </section>
 
-<!-- 8 THREE PENS -->
-<section class="slide" style="background:#060403">
-  <div class="bento">
-    <div class="tile t a1">
-      <span class="kick">Three pens, one job each</span>
-      <h2 class="mid" style="font-size:72px">One pen.<br><i>Three jobs.</i></h2>
-      <div style="display:grid;gap:10px">
-        <span class="mono"><span style="color:var(--sage)">Calm</span> · aloe and panthenol, for tender gums</span>
-        <span class="mono"><span style="color:var(--navy)">Night</span> · the thickest gel, on overnight</span>
-        <span class="mono"><span style="color:var(--mint)">Fresh</span> · xylitol and zinc, after meals</span>
-      </div>
-    </div>
-    <div class="tile a2"><div class="bg" style="background-image:url(img/shot6.jpg);background-position:center 45%"></div><span class="pill cap">the three, same size</span></div>
-    <div class="tile a3"><div class="bg" style="background-image:url(img/shot1.jpg);background-position:center 55%"></div><span class="pill cap">Calm</span></div>
-    <div class="tile a3"><div class="bg" style="background-image:url(img/hero.jpg);background-position:78% center"></div><span class="pill cap">Night</span></div>
-    <div class="tile a4"><div class="bg" style="background-image:url(img/shot5.jpg);background-position:center 30%"></div><span class="pill cap">Fresh</span></div>
+<!-- 9 THREE PENS -->
+<section class="slide">
+  <img class="ph" src="img/shot6.jpg" style="left:auto;right:0;width:50%;object-position:center 42%">
+  <div style="position:absolute;left:50%;top:0;width:120px;height:100%;background:linear-gradient(90deg,var(--ink),rgba(11,8,7,0))"></div>
+  <p class="k a1 L" style="top:64px">Three pens, one job each</p>
+  <h2 class="h a2 L" style="top:100px;width:540px">One pen.<br><i>Three jobs.</i></h2>
+  <div class="a3 L" style="top:330px;width:520px">
+    <div class="row" style="grid-template-columns:120px 1fr"><b class="s" style="font-size:30px;font-weight:400;color:var(--sage)">Calm</b><span>Aloe and panthenol, for tender gums.</span></div>
+    <div class="row" style="grid-template-columns:120px 1fr"><b class="s" style="font-size:30px;font-weight:400;color:var(--navy)">Night</b><span>The thickest gel, left on overnight.</span></div>
+    <div class="row" style="grid-template-columns:120px 1fr"><b class="s" style="font-size:30px;font-weight:400;color:var(--mint)">Fresh</b><span>Xylitol and zinc, after meals and on the go.</span></div>
   </div>
-  <aside class="notes">Same pen and base gel; only the actives, the cap colour and the word change, so one filling line serves all three. Actives are a lab question.</aside>
+  <p class="foot a4 L" style="top:560px;width:500px">Same pen, same size, same base gel. Only the actives, the cap colour and the word change.</p>
+  <span class="ai" style="right:auto;left:470px">Concept · AI images</span>
+  <span class="pn">09</span>
+  <aside class="notes">One filling line serves all three. Actives are a lab question.</aside>
 </section>
 
 <!-- 10 THE LAB ASK -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">What we ask the lab</span>
-    <h2 class="mid a2" style="margin-top:18px">A cosmetic gel in a pen.<br><i>One number decides it.</i></h2>
+  <p class="k a1 L" style="top:64px">What we ask the lab</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">A cosmetic gel in a pen.<br><i>One number decides it.</i></h2>
+  <div class="a3 L cols" style="top:340px;grid-template-columns:340px 300px 340px;gap:50px">
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">The gel</p><p class="s" style="font-size:34px;margin-top:12px">Thick, clear, gum-safe</p><p class="cap">Hyaluronic acid, panthenol, inner-leaf aloe with a certificate, xylitol. Pasha signs off what goes in.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">The ceiling</p><p class="fig cu" style="margin-top:12px">≤ €5.67</p><p class="cap">per pen-month: gel, pen and filling, ex works. Break-even is €11.18.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">The pen</p><p class="s" style="font-size:34px;margin-top:12px">Click pen, brush tip</p><p class="cap">A bought-in part. The lab fills it or names a pen supplier; prices at 100, 1,000 and 5,000 pens.</p></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:270px;display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px">
-    <div class="card a2"><span class="mono">The gel</span><b style="margin-top:12px;font-size:28px">Thick, clear, gum-safe</b><span>Hyaluronic acid, panthenol, inner-leaf aloe with a certificate, xylitol. Thick enough to stay on the gum. Pasha signs off what goes in.</span></div>
-    <div class="card a3"><span class="mono">The ceiling</span><b class="cu" style="margin-top:12px">≤ €5.67</b><span>per pen-month: gel, pen and filling together, ex works. Break-even is €11.18.</span></div>
-    <div class="card a4"><span class="mono">The pen</span><b style="margin-top:12px;font-size:28px">Click pen, brush tip</b><span>A bought-in part. The lab fills it or names a pen supplier. Prices at 100, 1,000 and 5,000 pens.</span></div>
-  </div>
-  <p class="small a5" style="position:absolute;left:64px;bottom:40px;max-width:1100px">No lab answer on Line yet. We'd simply be a customer, and we ask to own the formula.</p>
-  <div class="pn mono">10</div>
-  <aside class="notes">Ceiling from economics.py, 8 Dec, not a quote. Lab ask v3 (serum becomes the pen: gel thickness, dose per click, pen supplier, non-nano HAP or none, aloe certificate) is drafted only on Jairo's yes.</aside>
+  <p class="foot a4 L" style="bottom:56px">No lab answer on Line yet. We'd be a customer, and we ask to own the formula.</p>
+  <span class="pn">10</span>
+  <aside class="notes">Ceiling from economics.py, 8 Dec; not a quote. Lab ask v3 drafted only on Jairo's yes.</aside>
 </section>
 
 <!-- 11 WHAT ONE ORDER EARNS -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">What one order earns · Germany</span>
-    <h2 class="mid a2" style="margin-top:18px">One month loses on a new customer.<br><i>Four months and reorders pay.</i></h2>
+  <img class="ph" src="img/shot7.jpg" style="left:auto;right:0;width:480px;object-position:center 55%">
+  <div style="position:absolute;left:800px;top:0;width:160px;height:720px;background:linear-gradient(90deg,var(--ink),rgba(11,8,7,0))"></div>
+  <p class="k a1 L" style="top:64px">What one order earns · Germany</p>
+  <h2 class="h a2 L" style="top:100px;width:680px;font-size:84px">The 4&#8209;month box<br><i>pays.</i></h2>
+  <div class="a3 L cols" style="top:330px;grid-template-columns:290px 290px;gap:30px">
+    <div><p class="fig cu" style="font-size:72px">+€22.04</p><p class="cap">per new customer on the 4&#8209;month box, €104.90</p></div>
+    <div><p class="fig" style="font-size:72px">+€55.48</p><p class="cap">per reorder of the same box, no new ad</p></div>
   </div>
-  <div class="a3" style="position:absolute;left:64px;top:250px;width:720px">
-    <table>
-      <tr><th>Pack</th><th>Price</th><th>Per month</th><th>New customer</th><th>Reorder</th></tr>
-      <tr style="opacity:.7"><td>1 month</td><td class="n" style="font-size:22px">€32.90</td><td>€32.90</td><td>−€19.95</td><td>+€13.49</td></tr>
-      <tr style="opacity:.7"><td>2 months</td><td class="n" style="font-size:22px">€59.90</td><td>€29.95</td><td>−€3.50</td><td>+€29.94</td></tr>
-      <tr><td>3 months</td><td class="n" style="font-size:22px">€84.90</td><td>€28.30</td><td>+€11.32</td><td>+€44.76</td></tr>
-      <tr><td>4 months · lead</td><td class="n cu" style="font-size:22px">€104.90</td><td>€26.23</td><td class="cu"><b>+€22.04</b></td><td>+€55.48</td></tr>
-    </table>
-  </div>
-  <div class="card a4" style="position:absolute;right:64px;top:250px;width:380px;border-color:#d58a5a66;background:#d58a5a0d">
-    <span class="mono">Verdict</span>
-    <b class="cu" style="margin-top:12px">Works</b>
-    <span>if the lab makes one pen-month for €5.67 or less. Ads must sell the 4-month box; the reorders carry the profit.</span>
-  </div>
-  <p class="small a5" style="position:absolute;left:64px;bottom:40px;max-width:1100px">VAT 19% (cosmetic). Ads €25 per new customer, shipping €6.50. At €37 ads the 4-month pack still makes +€10.04, but the lab ceiling falls to €2.67. Rivals: Cureend €29–42 a month, MySweetSmile €29.99.</p>
-  <div class="pn mono">11</div>
-  <aside class="notes">economics.py 8 Dec (research/Pasha_Card_Line_GumPen_2026-12-08.md). If half of first orders are 1-month and half 4-month, a new customer is roughly break-even (≈ +€1): the profit comes from reorders. That split is a guess.</aside>
+  <p class="p a4 L" style="top:520px;width:620px;font-size:16px;color:var(--mute)">The 1-month pen at €32.90 loses €19.95 on a new customer. It works if the lab makes one pen-month for €5.67 or less. VAT 19%, ads €25, shipping €6.50. All four packs: last page.</p>
+  <span class="ai">Concept · AI images</span>
+  <span class="pn">11</span>
+  <aside class="notes">economics.py 8 Dec. If half of first orders are 1-month and half 4-month, a new customer is roughly break-even (≈ +€1): reorders carry the profit. That split is a guess.</aside>
 </section>
 
 <!-- 12 HOW WE SELL -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">How we sell</span>
-    <h2 class="mid a2" style="margin-top:18px">Our own shop first. <i>One launch at a time.</i></h2>
+  <p class="k a1 L" style="top:64px">How we sell</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Our own shop first. <i>One launch at a time.</i></h2>
+  <div class="a3 L cols" style="top:330px;grid-template-columns:repeat(4,250px);gap:30px">
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Month 0</p><p class="s" style="font-size:40px;margin-top:10px">Test</p><p class="cap">About 100 people use real pens for a month, some of them Pasha's patients.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Months 1–6</p><p class="s" style="font-size:40px;margin-top:10px">Shopify + Meta</p><p class="cap">1- to 4-month packs plus an opt-in refill by post. We own every customer and their email.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Months 2–3</p><p class="s" style="font-size:40px;margin-top:10px">Add-ons</p><p class="cap">One add-on at checkout and in the refill email: DEEP or Reset. Later, a day-and-night kit with Hush.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Month 6</p><p class="fig cu" style="font-size:48px;margin-top:10px">$20k</p><p class="cap">in sales a month unlocks Amazon. Then $50k by month 12, $80k by <span style="white-space:nowrap">18–24</span>.</p></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:250px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
-    <div class="card a2"><span class="mono">Month 0</span><b style="margin-top:10px;font-size:28px">Test</b><span>About 100 people use real pens for a month, some of them Pasha's patients.</span></div>
-    <div class="card a3"><span class="mono">Months 1–6</span><b style="margin-top:10px;font-size:28px">Shopify + Meta</b><span>1- to 4-month packs plus an opt-in refill by post. We own every customer and their email.</span></div>
-    <div class="card a4"><span class="mono">Months 2–3</span><b style="margin-top:10px;font-size:28px">Add-ons</b><span>One add-on at checkout and in the refill email: DEEP or Reset. Later, a day-and-night kit with Hush.</span></div>
-    <div class="card a5"><span class="mono">Month 6</span><b class="cu" style="margin-top:10px;font-size:28px">$20k</b><span>in sales a month: the milestone that unlocks Amazon. Then $50k by month 12, $80k by 18–24.</span></div>
-  </div>
-  <p class="small a5" style="position:absolute;left:64px;bottom:40px;max-width:1000px">Number to watch: how many buyers take the 4-month box, and how many keep the refill after the first box.</p>
-  <div class="pn mono">12</div>
-  <aside class="notes">Mould: Shopify + Meta first, own the customer, one product launched at a time; step 1 quantity packs + subscription, step 2 one add-on, step 3 a second hero and mixed kits. Routine card 4 Dec: Hush + gum care together ≤ €18.61 a month for the lab.</aside>
+  <p class="foot a4 L" style="bottom:56px">Number to watch: how many buyers take the 4-month box, and how many keep the refill after the first box.</p>
+  <span class="pn">12</span>
 </section>
 
 <!-- 13 LAUNCH BUDGET -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">Launch budget · Germany</span>
-    <h2 class="mid a2" style="margin-top:18px">Small steps. <i>Each one only if the last works.</i></h2>
+  <p class="k a1 L" style="top:64px">Launch budget · Germany</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Small steps. <i>Each one only if the last works.</i></h2>
+  <div class="a3 L cols" style="top:330px;grid-template-columns:280px 440px 300px;gap:40px">
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Step 1 · the test</p><p class="fig" style="margin-top:12px">100</p><p class="cap">people use a first small batch of pens for a month. Its cost sits in the batch line.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Step 2 · launch, one-off</p><p class="fig cu" style="margin-top:12px">€1,900–3,600</p><p class="cap" style="line-height:1.7">First batch €430–860 · boxes and labels €150–400 · lawyer for cosmetic claims and labels €300–1,000 · tax adviser €200–500 · packaging law €205 · first ad test €600</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Then, every month</p><p class="fig" style="margin-top:12px">≈ €700</p><p class="cap" style="line-height:1.7">Meta ads ≈ €520 · Shopify €36 · apps €45 · content €60–100 · packaging law €17</p></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:232px;display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:14px">
-    <div class="card a2"><span class="mono">Step 1 · the test</span><b style="margin-top:12px">100 people</b><span>A first small batch of pens, used for a month. Its cost sits in the batch line.</span></div>
-    <div class="card a3"><span class="mono">Step 2 · launch, one-off</span><b class="cu" style="margin-top:12px">€1,900–3,600</b>
-      <span style="display:block;margin-top:6px;line-height:1.7">First small batch €430–860 · boxes and labels €150–400 · lawyer for cosmetic claims and labels €300–1,000 · tax adviser €200–500 · packaging law €205 · first ad test €600</span></div>
-    <div class="card a4"><span class="mono">Then, every month</span><b style="margin-top:12px">≈ €700</b><span>Meta ads ≈ €520 · Shopify €36 · apps €45 · content €60–100 · packaging law €17</span></div>
-  </div>
-  <p class="small a5" style="position:absolute;left:64px;bottom:40px;max-width:1100px">Cost lines from our standard launch sheet. The batch and pen figures are estimates until the lab quotes. The cosmetic safety report is not priced yet.</p>
-  <div class="pn mono">13</div>
-  <aside class="notes">costs.md (9 Nov): batch $500–1,000 → €430–860 is the lab figure for a standard batch; a pen component may cost more. EU cosmetic safety report (CPSR) and CPNP notification: price to ask the lab. Website, photos and copy = Jairo's time.</aside>
+  <p class="foot a4 L" style="bottom:56px;width:1100px">From our standard launch sheet. Batch and pen figures are estimates until the lab quotes. The cosmetic safety report is not priced yet.</p>
+  <span class="pn">13</span>
+  <aside class="notes">costs.md (9 Nov). EU cosmetic safety report (CPSR) and CPNP notification: ask the lab for a price.</aside>
 </section>
 
 <!-- 14 AMAZON THEN US -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">Then</span>
-    <h2 class="mid a2" style="margin-top:18px">Amazon once it's proven. <i>Then the US.</i></h2>
+  <p class="k a1 L" style="top:64px">Then</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Amazon once it's proven. <i>Then the US.</i></h2>
+  <div class="a3 L cols" style="top:330px;grid-template-columns:repeat(4,250px);gap:30px">
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">At launch</p><p class="s" style="font-size:34px;margin-top:10px">Not on Amazon</p><p class="cap">We'd pay fees and never learn who the buyer is. The shop proves the product first.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">~Month 6</p><p class="s" style="font-size:34px;margin-top:10px">Amazon.de</p><p class="cap">Once people reorder. Our own EU seller account. A pen is small, light and cheap to store.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Then</p><p class="s" style="font-size:34px;margin-top:10px">Europe</p><p class="cap">One EU cosmetic notification covers every EU country; only the label language changes.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">~Month 12</p><p class="s" style="font-size:34px;margin-top:10px;color:var(--copper)">The US</p><p class="cap">Shopify + Amazon.com, with your offices and your name. A cosmetic with care wording only.</p></div>
   </div>
-  <div class="a3" style="position:absolute;left:64px;right:64px;top:240px">
-    <table>
-      <tr><th style="width:22%">Step</th><th>What and why</th></tr>
-      <tr><td class="n" style="font-size:22px">Not at launch</td><td>On Amazon we'd pay fees and never learn who the buyer is. The shop proves the product first.</td></tr>
-      <tr><td class="n" style="font-size:22px">~Month 6 · Amazon.de</td><td>Once the shop shows people reorder. Our own EU seller account. A pen is small, light and cheap to store.</td></tr>
-      <tr><td class="n" style="font-size:22px">Europe</td><td>One EU cosmetic notification covers every EU country; only the label language changes.</td></tr>
-      <tr><td class="n cu" style="font-size:22px">~Month 12 · US</td><td>Shopify + Amazon.com, with your offices and your name. Sold as a cosmetic with care wording only.</td></tr>
-    </table>
-  </div>
-  <p class="small a4" style="position:absolute;left:64px;bottom:40px">Amazon fees not checked yet · no Amazon data used in this deck</p>
-  <div class="pn mono">14</div>
-  <aside class="notes">US: gingivitis or bleeding-gum claims would make it an OTC drug [NV]. Care wording only.</aside>
+  <p class="foot a4 L" style="bottom:56px">Amazon fees not checked yet · no Amazon data used in this deck</p>
+  <span class="pn">14</span>
+  <aside class="notes">US: gingivitis or bleeding-gum claims would make it an OTC drug [NV].</aside>
 </section>
 
 <!-- 15 RISKS -->
 <section class="slide">
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">Rules and risks</span>
-    <h2 class="mid a2" style="margin-top:18px">Where it could break, <i>and the fix.</i></h2>
+  <p class="k a1 L" style="top:64px">Rules and risks</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:68px">Where it could break, <i>and the fix.</i></h2>
+  <div class="a3 L" style="top:230px;width:1136px">
+    <div class="row"><b>The money is only in the 4-month box; the 1-month pen loses €19.95</b><span>Ads lead with the 4-month box; the refill carries the profit</span></div>
+    <div class="row"><b>The pen is a bought-in part; €5.67 is a ceiling, not a quote (€2.67 if ads cost €37)</b><span>Lab quote before anything else; no stock until it fits</span></div>
+    <div class="row"><b>Care claims only: no "stops bleeding" or "repairs", which rivals use</b><span>Sell the pen, the dose and Pasha's name instead of a miracle</span></div>
+    <div class="row"><b>Not first in Europe: Cureend sells a gum pen in English from Spain</b><span>"The first German, dentist-made gum pen"; Germany first, where it barely advertises</span></div>
+    <div class="row"><b>Nobody in Germany searches for a gum pen yet</b><span>The ads show the click and the gum line; the film is built for that</span></div>
+    <div class="row" style="border-bottom:1px solid var(--rule)"><b>"Line" alone is hard to trademark; nano-HAP likely not allowed in a gum gel</b><span>Trademark check on the full brand; non-nano HAP or none</span></div>
   </div>
-  <div class="a3" style="position:absolute;left:64px;right:64px;top:190px">
-    <table class="tight">
-      <tr><th style="width:52%">Risk</th><th>What we do</th></tr>
-      <tr><td>The money is only in the 4-month box; the 1-month pack loses €19.95</td><td>Ads lead with the 4-month box; the refill carries the profit</td></tr>
-      <tr><td>The pen is a bought-in part; €5.67 is a ceiling, not a quote (€2.67 if ads cost €37)</td><td>Lab quote before anything else; no stock until it fits</td></tr>
-      <tr><td>Care claims only: no "stops bleeding" or "repairs", which rivals use</td><td>Sell the pen, the dose and Pasha's name instead of a miracle</td></tr>
-      <tr><td>Not first in Europe: Cureend sells a gum pen in English from Spain</td><td>"The first German, dentist-made gum pen"; Germany first, where it barely advertises</td></tr>
-      <tr><td>Nobody in Germany searches for a gum pen yet</td><td>The ads show the click and the gum line; the film is built for that</td></tr>
-      <tr><td>"Line" alone is hard to trademark; nano-HAP likely not allowed in a gum gel</td><td>Trademark check on the full brand; non-nano HAP or none</td></tr>
-    </table>
-  </div>
-  <div class="pn mono">15</div>
+  <span class="pn">15</span>
   <aside class="notes">Monthly usage unverified for 4 German comps; the median could move. Card downsides 1–7, 8 Dec.</aside>
 </section>
 
-<!-- 16 DECISION -->
+<!-- 16 THE CHOICE -->
 <section class="slide">
-  <div class="bg zoom" style="background-image:url(img/shot9.jpg);background-position:center 60%;opacity:.28;filter:blur(14px)"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 30%,rgba(11,8,7,.4) 100%)"></div>
-  <div class="txtL" style="width:1150px">
-    <span class="kick a1">The decision</span>
-    <h2 class="big a2" style="margin-top:20px;font-size:84px">A second hero,<br><i>next to Hush.</i></h2>
+  <img class="ph" src="img/shot9.jpg" style="left:auto;right:0;width:440px;object-position:center 60%">
+  <div style="position:absolute;left:840px;top:0;width:120px;height:100%;background:linear-gradient(90deg,var(--ink),rgba(11,8,7,0))"></div>
+  <p class="k a1 L" style="top:64px">The choice</p>
+  <h2 class="h a2 L" style="top:100px;width:740px;font-size:84px">A second hero,<br><i>next to Hush.</i></h2>
+  <div class="a3 L cols" style="top:330px;grid-template-columns:250px 220px 220px;gap:30px">
+    <div class="rule" style="padding-top:22px;border-color:#d58a5a88"><p class="k">Our pick · GO</p><p class="s" style="font-size:40px;margin-top:10px;color:var(--copper)">Line</p><p class="cap">Pays on the 4-month box and on reorders. EU proof at €29–42 a month; no German dentist brand.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">Hold</p><p class="s" style="font-size:40px;margin-top:10px">Wait</p><p class="cap">Until the lab says what a pen&#8209;month costs. Nothing spent.</p></div>
+    <div class="rule" style="padding-top:22px"><p class="k" style="color:var(--mute)">No</p><p class="s" style="font-size:40px;margin-top:10px">Hush only</p><p class="cap">One hero, simpler. Gum care stays an idea for later.</p></div>
   </div>
-  <div style="position:absolute;left:64px;right:64px;top:330px;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:16px">
-    <div class="card a3" style="border-color:#d58a5a66;background:#d58a5a0d"><span class="mono">Our pick · GO</span><b class="cu" style="margin-top:10px;font-size:32px">Line</b><span>Pays on the 4-month box and on reorders. EU proof at €29–42 a month; no German dentist brand.</span></div>
-    <div class="card a4"><span class="mono">Option · HOLD</span><b style="margin-top:10px;font-size:32px">Wait</b><span>Until the lab says what a pen-month costs. Nothing spent.</span></div>
-    <div class="card a5"><span class="mono">Option · NO</span><b style="margin-top:10px;font-size:32px">Hush only</b><span>One hero, simpler. Gum care stays an idea for later.</span></div>
+  <p class="p a4 L" style="bottom:56px;width:720px;font-size:16px">Next: a pen quote from the lab, one lawyer check on the care wording, a trademark check, then the 100&#8209;person test. Nothing is spent without your yes.</p>
+  <span class="ai">Concept · AI images</span>
+  <aside class="notes">Our pick is a judgement [C]. GO means: ask the lab, not order stock.</aside>
+</section>
+
+<!-- 17 APPENDIX: ALL PACKS -->
+<section class="slide">
+  <p class="k a1 L" style="top:64px">Appendix · all four packs</p>
+  <h2 class="h a2 L" style="top:100px;width:1100px;font-size:56px">What each pack earns, <i>new and reorder.</i></h2>
+  <div class="a3 L" style="top:230px;width:1136px">
+    <table>
+      <tr><th>Pack</th><th>Price</th><th>Per month</th><th>New customer</th><th>Reorder</th><th>New customer, ads €37</th></tr>
+      <tr><td>1 month</td><td class="s">€32.90</td><td>€32.90</td><td>−€19.95</td><td>+€13.49</td><td>−€31.95</td></tr>
+      <tr><td>2 months</td><td class="s">€59.90</td><td>€29.95</td><td>−€3.50</td><td>+€29.94</td><td>−€15.50</td></tr>
+      <tr><td>3 months</td><td class="s">€84.90</td><td>€28.30</td><td>+€11.32</td><td>+€44.76</td><td>−€0.68</td></tr>
+      <tr><td style="color:var(--cream)">4 months · lead</td><td class="s" style="color:var(--copper)">€104.90</td><td>€26.23</td><td style="color:var(--copper)">+€22.04</td><td>+€55.48</td><td>+€10.04</td></tr>
+    </table>
   </div>
-  <p class="lead a5" style="position:absolute;left:64px;bottom:44px;max-width:1100px;font-size:16px">Next: ask the lab for a pen quote, one lawyer check on the care wording, a trademark check, then the 100-person test. Nothing is spent without your yes.</p>
-  <aside class="notes">Our pick is a judgement [C]. A GO here means: ask the lab, not order stock.</aside>
+  <p class="foot a4 L" style="bottom:56px;width:1100px">VAT 19% (cosmetic), shipping €6.50, ads €25 per new customer unless stated. Lab ceiling €5.67 per pen-month (€2.67 at €37 ads). Rivals: Cureend €29–42 a month, MySweetSmile €29.99.</p>
+  <span class="pn">17</span>
 </section>
 
 </div></div>
